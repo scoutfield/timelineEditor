@@ -5,8 +5,8 @@
     "reloadWithoutSaving": "Recargar sin guardar",
     "dockPanel": "Acoplar panel",
     "installPrompt": {
-      "label": "Instalar FreeCut",
-      "title": "Instalar FreeCut",
+      "label": "Instalar Timeline",
+      "title": "Instalar Timeline",
       "description": "Ábrelo desde tu escritorio o pantalla de inicio.",
       "install": "Instalar",
       "notNow": "Ahora no",
