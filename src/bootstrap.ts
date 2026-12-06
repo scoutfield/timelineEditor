@@ -1,7 +1,3 @@
-import { renameSavedSettings } from './app/rename-saved-settings'
-
-renameSavedSettings()
-
 const APP_SHELL_CACHE_PREFIX = 'upvolve-timeline-app-shell-'
 
 async function removeProductionAppShellFromDevelopment(): Promise<boolean> {
