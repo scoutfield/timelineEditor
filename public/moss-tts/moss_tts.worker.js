@@ -1,9 +1,9 @@
 /* global importScripts */
 
-const HOST_SOURCE = 'freecut-moss-tts-worker';
-const CLIENT_SOURCE = 'freecut-moss-tts-client';
+const HOST_SOURCE = 'upvolve-timeline-moss-tts-worker';
+const CLIENT_SOURCE = 'upvolve-timeline-moss-tts-client';
 const TOKENIZER_SOURCE = 'nano-reader-tokenizer-sandbox';
-const MODEL_STORE_KEY = 'freecut-moss-tts';
+const MODEL_STORE_KEY = 'upvolve-timeline-moss-tts';
 
 let runtimePromise = null;
 let tokenizerWorker = null;
@@ -74,7 +74,7 @@ async function postTokenizerRequest(action, data = {}) {
   });
 }
 
-self.__freecutMossTokenizerBridge = postTokenizerRequest;
+self.__upvolveTimelineMossTokenizerBridge = postTokenizerRequest;
 
 async function getRuntimeFactory() {
   const module = await import('./browser_onnx_runtime.js');
@@ -108,14 +108,14 @@ async function getRuntime({ requestId, threadCount = 4, warmup = false }) {
 
   const runtime = await runtimePromise;
 
-  if (warmup && !runtime.__freecutWarmedUp) {
+  if (warmup && !runtime.__upvolveTimelineWarmedUp) {
     postToMain({
       type: 'progress',
       requestId,
       stage: 'Warming up MOSS Nano worker...',
     });
     await runtime.warmup();
-    runtime.__freecutWarmedUp = true;
+    runtime.__upvolveTimelineWarmedUp = true;
   }
 
   return runtime;

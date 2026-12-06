@@ -8,7 +8,7 @@ const logger = createLogger('ProjectsIndex')
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Plus, Upload, FolderOpen, File, Github, BookOpen } from 'lucide-react'
-import { FreeCutLogo } from '@/components/brand/freecut-logo'
+import { TimelineLogo } from '@/components/brand/timeline-logo'
 import { DiscordIcon } from '@/components/brand/discord-icon'
 import { DISCORD_INVITE_URL } from '@/config/community'
 import { ProjectList } from '@/features/projects/components/project-list'
@@ -54,30 +54,30 @@ function ProjectsIndex() {
   const [projectNameFromFile, setProjectNameFromFile] = useState<string | null>(null)
   const [destinationDir, setDestinationDir] = useState<FileSystemDirectoryHandle | null>(null)
   const [destinationName, setDestinationName] = useState<string | null>(null)
-  const [useProjectsFolder, setUseProjectsFolder] = useState(true) // Create FreeCutProjects subfolder
+  const [useProjectsFolder, setUseProjectsFolder] = useState(true) // Create TimelineProjects subfolder
   const [importDialogOpen, setImportDialogOpen] = useState(false)
   const [importProgress, setImportProgress] = useState<ImportProgress | null>(null)
   const [importError, setImportError] = useState<string | null>(null)
   const [isImporting, setIsImporting] = useState(false)
 
-  const PROJECTS_FOLDER_NAME = 'FreeCutProjects'
+  const PROJECTS_FOLDER_NAME = 'TimelineProjects'
 
   // Extract project name from bundle filename
-  // Handles both "myproject.freecut.zip" and browser-renamed "myproject.freecut (1).zip"
+  // Handles both "myproject.upvolve-timeline.zip" and browser-renamed "myproject.upvolve-timeline (1).zip"
   const extractProjectName = (fileName: string): string => {
     // Remove .zip extension first
     let name = fileName.replace(/\.zip$/i, '')
     // Remove browser duplicate suffix like " (1)", " (2)", etc.
     name = name.replace(/\s*\(\d+\)$/, '')
-    // Remove .freecut suffix
-    name = name.replace(/\.freecut$/i, '')
+    // Remove .upvolve-timeline suffix
+    name = name.replace(/\.upvolve-timeline$/i, '')
     return name
   }
 
-  // Check if file is a valid bundle (handles browser-renamed files like "project.freecut (1).zip")
+  // Check if file is a valid bundle (handles browser-renamed files like "project.upvolve-timeline (1).zip")
   const isValidBundleFile = (fileName: string): boolean => {
-    // Match: anything.freecut.zip or anything.freecut (N).zip
-    return /\.freecut(\s*\(\d+\))?\.zip$/i.test(fileName)
+    // Match: anything.upvolve-timeline.zip or anything.upvolve-timeline (N).zip
+    return /\.upvolve-timeline(\s*\(\d+\))?\.zip$/i.test(fileName)
   }
 
   const isLoading = useProjectsLoading()
@@ -107,7 +107,7 @@ function ProjectsIndex() {
     // Reset file input for next selection
     event.target.value = ''
 
-    // Validate file extension (handles browser-renamed files like "project.freecut (1).zip")
+    // Validate file extension (handles browser-renamed files like "project.upvolve-timeline (1).zip")
     if (!isValidBundleFile(file.name)) {
       setImportError(t('projects.import.invalidFile', { extension: BUNDLE_EXTENSION }))
       setImportDialogOpen(true)
@@ -129,7 +129,7 @@ function ProjectsIndex() {
   const handleSelectDestination = async () => {
     try {
       const dirHandle = await window.showDirectoryPicker({
-        id: 'freecut-import',
+        id: 'upvolve-timeline-import',
         mode: 'readwrite',
         startIn: 'documents',
       })
@@ -162,7 +162,7 @@ function ProjectsIndex() {
     setImportProgress({ percent: 0, stage: 'validating' })
 
     try {
-      // If useProjectsFolder is enabled, create/get the FreeCutProjects subfolder first
+      // If useProjectsFolder is enabled, create/get the TimelineProjects subfolder first
       let finalDestination = destinationDir
       if (useProjectsFolder) {
         try {
@@ -170,7 +170,7 @@ function ProjectsIndex() {
             create: true,
           })
         } catch (err) {
-          logger.error('Failed to create FreeCutProjects folder:', err)
+          logger.error('Failed to create TimelineProjects folder:', err)
           throw new Error(t('projects.import.createFolderFailed', { folder: PROJECTS_FOLDER_NAME }))
         }
       }
@@ -256,7 +256,7 @@ function ProjectsIndex() {
         <div className="panel-header border-b border-border" data-no-marquee>
           <div className="max-w-[1920px] mx-auto px-6 py-5 flex items-center justify-between">
             <Link to="/">
-              <FreeCutLogo
+              <TimelineLogo
                 variant="full"
                 size="md"
                 className="hover:opacity-80 transition-opacity"
@@ -281,7 +281,7 @@ function ProjectsIndex() {
               </Button>
               <Button variant="outline" size="lg" className="gap-2 px-4" asChild>
                 <a
-                  href="https://github.com/walterlow/freecut"
+                  href="https://github.com/scoutfield/timelineEditor"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t('projects.viewOnGitHub')}
@@ -473,7 +473,7 @@ function ProjectsIndex() {
                   )}
                 </Button>
 
-                {/* FreeCutProjects subfolder option */}
+                {/* TimelineProjects subfolder option */}
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"

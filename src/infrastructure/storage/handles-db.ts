@@ -18,7 +18,9 @@ import { createLogger } from '@/shared/logging/logger'
 
 const logger = createLogger('HandlesDB')
 
-const HANDLES_DB_NAME = 'freecut-handles-db'
+const HANDLES_DB_NAME = 'upvolve-timeline-handles-db'
+/** Where handles were saved before the editor was renamed. */
+const LEGACY_HANDLES_DB_NAME = 'freecut-handles-db'
 const HANDLES_DB_VERSION = 1
 const HANDLES_STORE = 'handles'
 
@@ -71,9 +73,35 @@ function getHandlesDB(): Promise<HandlesDBInstance> {
       blocking() {
         logger.warn('This connection is blocking a handles DB upgrade.')
       },
+    }).then(async (db) => {
+      await moveLegacyHandles(db)
+      return db
     })
   }
   return dbPromise
+}
+
+/** Copies handles saved under the old database name, then removes it. A handle already saved here wins. */
+async function moveLegacyHandles(db: HandlesDBInstance): Promise<void> {
+  try {
+    const databases = await indexedDB.databases()
+    if (!databases.some((database) => database.name === LEGACY_HANDLES_DB_NAME)) return
+    const legacy = await openDB(LEGACY_HANDLES_DB_NAME)
+    const records: HandleRecord[] = legacy.objectStoreNames.contains(HANDLES_STORE)
+      ? await legacy.getAll(HANDLES_STORE)
+      : []
+    legacy.close()
+    const tx = db.transaction(HANDLES_STORE, 'readwrite')
+    for (const record of records) {
+      if (!(await tx.store.getKey(record.key))) await tx.store.put(record)
+    }
+    await tx.done
+    indexedDB.deleteDatabase(LEGACY_HANDLES_DB_NAME)
+    logger.info('Moved saved handles from the old database', { count: records.length })
+  } catch (error) {
+    // The old database stays, so the next start tries again; the editor works with what is here.
+    logger.warn('Failed to move saved handles from the old database', error)
+  }
 }
 
 function compoundKey(kind: HandleKind, id: string): string {

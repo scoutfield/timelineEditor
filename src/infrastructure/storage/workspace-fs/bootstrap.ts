@@ -11,6 +11,8 @@ import {
   PROJECTS_DIR,
   README_FILENAME,
   WORKSPACE_SCHEMA_VERSION,
+  projectDir,
+  projectTrashedMarkerPath,
   proxiesRoot,
 } from './paths'
 import {
@@ -170,7 +172,43 @@ async function stripProxyKeyPrefixes(root: FileSystemDirectoryHandle): Promise<n
   return renamed
 }
 
+/** File names a workspace used before the editor was renamed. */
+const LEGACY_MARKER_FILENAME = '.freecut-workspace.json'
+const LEGACY_MIGRATION_ERRORS_FILENAME = '.freecut-migration-errors.json'
+const LEGACY_TRASHED_MARKER_FILENAME = '.freecut-trashed.json'
+
+async function copyLegacyFile(root: FileSystemDirectoryHandle, from: string[], to: string[]): Promise<void> {
+  if (await exists(root, to)) return
+  const blob = await readBlob(root, from)
+  if (blob) await writeBlob(root, to, blob)
+}
+
+/**
+ * Copies a workspace's files from their old names to the new ones, so the
+ * marker (and with it the schema migrations) and trashed projects carry on.
+ * ACT: the old files are copied, never deleted, because a workspace can live on a shared server
+ * where nothing is removed without its owner's say; they are hidden and no longer read.
+ */
+async function copyLegacyWorkspaceFiles(root: FileSystemDirectoryHandle): Promise<void> {
+  try {
+    await copyLegacyFile(root, [LEGACY_MARKER_FILENAME], [MARKER_FILENAME])
+    await copyLegacyFile(root, [LEGACY_MIGRATION_ERRORS_FILENAME], ['.upvolve-timeline-migration-errors.json'])
+    for (const entry of await listDirectory(root, [PROJECTS_DIR])) {
+      if (entry.kind !== 'directory') continue
+      await copyLegacyFile(
+        root,
+        [...projectDir(entry.name), LEGACY_TRASHED_MARKER_FILENAME],
+        projectTrashedMarkerPath(entry.name),
+      )
+    }
+  } catch (error) {
+    logger.warn('Failed to copy workspace files from their old names', error)
+  }
+}
+
 export async function bootstrapWorkspace(root: FileSystemDirectoryHandle): Promise<void> {
+  await copyLegacyWorkspaceFiles(root)
+
   // README: only write when missing — never overwrite user edits.
   if (!(await exists(root, [README_FILENAME]))) {
     try {
@@ -181,7 +219,7 @@ export async function bootstrapWorkspace(root: FileSystemDirectoryHandle): Promi
   }
 
   // Marker: write on first bootstrap so we can detect "this is a real
-  // FreeCut workspace" and attach a schema version for future migrations.
+  // Timeline workspace" and attach a schema version for future migrations.
   if (!(await exists(root, [MARKER_FILENAME]))) {
     const marker: WorkspaceMarker = {
       schemaVersion: WORKSPACE_SCHEMA_VERSION,

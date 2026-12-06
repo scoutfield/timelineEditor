@@ -1,4 +1,8 @@
-const APP_SHELL_CACHE_PREFIX = 'freecut-app-shell-'
+import { renameSavedSettings } from './app/rename-saved-settings'
+
+renameSavedSettings()
+
+const APP_SHELL_CACHE_PREFIX = 'upvolve-timeline-app-shell-'
 
 async function removeProductionAppShellFromDevelopment(): Promise<boolean> {
   if (!import.meta.env.DEV) return false

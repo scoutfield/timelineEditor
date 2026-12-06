@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { createLogger } from '@/shared/logging/logger'
 import { InlineCreateProjectForm } from '@/features/projects/components/project-form'
 import { useCreateProject } from '@/features/projects/hooks/use-project-actions'
-import { FreeCutLogo } from '@/components/brand/freecut-logo'
+import { TimelineLogo } from '@/components/brand/timeline-logo'
 import { Button } from '@/components/ui/button'
 import { Github } from 'lucide-react'
 import { DiscordIcon } from '@/components/brand/discord-icon'
@@ -53,7 +53,7 @@ function NewProject() {
       <div className="panel-header border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
           <Link to="/">
-            <FreeCutLogo variant="full" size="md" className="hover:opacity-80 transition-opacity" />
+            <TimelineLogo variant="full" size="md" className="hover:opacity-80 transition-opacity" />
           </Link>
           <div className="flex items-center gap-3">
             <Button variant="outline" size="lg" className="gap-2" asChild>
@@ -64,7 +64,7 @@ function NewProject() {
             </Button>
             <Button variant="outline" size="icon" className="h-10 w-10" asChild>
               <a
-                href="https://github.com/walterlow/freecut"
+                href="https://github.com/scoutfield/timelineEditor"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-tooltip={t('projects.viewOnGitHub')}

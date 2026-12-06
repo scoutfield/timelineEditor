@@ -1,10 +1,10 @@
 /**
- * Fired synchronously after FreeCut's RAF-driven timeline scroller changes
+ * Fired synchronously after Timeline's RAF-driven timeline scroller changes
  * scrollLeft. Native `scroll` can arrive a paint later, which is too late for
  * overlays in a separate panel that must visually share the same axis.
  */
-export const TIMELINE_LIVE_SCROLL_EVENT = 'freecut:timeline-live-scroll'
-export const TIMELINE_SCRUB_VISUAL_FRAME_EVENT = 'freecut:timeline-scrub-visual-frame'
+export const TIMELINE_LIVE_SCROLL_EVENT = 'upvolve-timeline:timeline-live-scroll'
+export const TIMELINE_SCRUB_VISUAL_FRAME_EVENT = 'upvolve-timeline:timeline-scrub-visual-frame'
 
 export interface TimelineScrubVisualFrameDetail {
   frame: number

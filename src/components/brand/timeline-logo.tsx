@@ -1,6 +1,6 @@
 import { cn } from '@/shared/ui/cn'
 
-interface FreeCutLogoProps {
+interface TimelineLogoProps {
   variant?: 'full' | 'icon'
   size?: 'sm' | 'md' | 'lg'
   className?: string
@@ -35,7 +35,7 @@ function ScissorIcon({ className }: { className?: string }) {
   )
 }
 
-export function FreeCutLogo({ variant = 'full', size = 'md', className }: FreeCutLogoProps) {
+export function TimelineLogo({ variant = 'full', size = 'md', className }: TimelineLogoProps) {
   const config = sizeConfig[size]
 
   if (variant === 'icon') {

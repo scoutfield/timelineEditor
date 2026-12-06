@@ -7,7 +7,7 @@ import en from './locales/en.json'
 
 const log = createLogger('i18n')
 
-export const I18N_STORAGE_KEY = 'freecut-language'
+export const I18N_STORAGE_KEY = 'upvolve-timeline-language'
 
 type LocaleTree = Record<string, unknown>
 

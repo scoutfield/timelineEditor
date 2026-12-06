@@ -16,7 +16,7 @@ import {
   Palette,
   WandSparkles,
 } from 'lucide-react'
-import { FreeCutLogo } from '@/components/brand/freecut-logo'
+import { TimelineLogo } from '@/components/brand/timeline-logo'
 import { DiscordIcon } from '@/components/brand/discord-icon'
 import { Button } from '@/components/ui/button'
 import { DISCORD_INVITE_URL } from '@/config/community'
@@ -208,7 +208,7 @@ function LandingPage() {
 
         <div className="relative z-10 flex flex-col items-center text-center animate-fade-in">
           <div className="mb-6 flex items-center gap-3">
-            <FreeCutLogo size="lg" />
+            <TimelineLogo size="lg" />
             <span className="rounded-full bg-primary/15 px-3 py-1 text-xs font-medium text-primary">
               {t('projects.landing.beta')}
             </span>
@@ -260,7 +260,7 @@ function LandingPage() {
 
             <Button asChild variant="outline" size="lg" className="gap-2">
               <a
-                href="https://github.com/walterlow/freecut"
+                href="https://github.com/scoutfield/timelineEditor"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -416,7 +416,7 @@ function LandingPage() {
 
             <Button asChild variant="outline" size="lg" className="gap-2">
               <a
-                href="https://github.com/walterlow/freecut"
+                href="https://github.com/scoutfield/timelineEditor"
                 target="_blank"
                 rel="noopener noreferrer"
               >

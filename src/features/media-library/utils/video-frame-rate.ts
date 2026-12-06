@@ -41,7 +41,7 @@ function assertValidFrameRateMetrics(metrics: VideoFrameRateMetrics): void {
 /**
  * Probe timestamp-derived frame-rate metrics without decoding video samples.
  *
- * The best-guess rate is the scalar used by FreeCut's source-frame model. The
+ * The best-guess rate is the scalar used by Timeline's source-frame model. The
  * complete metrics remain attached so VFR and dropped-frame media are not
  * misclassified as ordinary CFR media.
  */

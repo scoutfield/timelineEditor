@@ -102,7 +102,7 @@ export type HotkeyBindingMap = Record<HotkeyKey, string>;
 export type HotkeyOverrideMap = Partial<Record<HotkeyKey, string>>;
 type HotkeyPlatform = "mac" | "windows";
 
-export const HOTKEY_EXPORT_SCHEMA = "freecut-hotkeys";
+export const HOTKEY_EXPORT_SCHEMA = "upvolve-timeline-hotkeys";
 export const HOTKEY_EXPORT_VERSION = 1;
 
 export interface HotkeyExportCommand {
